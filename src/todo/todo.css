@@ -1,0 +1,148 @@
+.todo-app {
+    width: min(560px, calc(100% - 32px));
+    min-height: 520px;
+    margin: 48px auto;
+    padding: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 24px 60px rgba(34, 22, 74, 0.22);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-areas:
+        "input add"
+        "status status"
+        "lists lists";
+    gap: 16px;
+    backdrop-filter: blur(12px);
+}
+
+.todo-app input {
+    grid-area: input;
+    min-width: 0;
+    height: 54px;
+    padding: 0 18px;
+    border: 2px solid #ddd6fe;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #24164f;
+    font: inherit;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.todo-app input::placeholder {
+    color: #9b94ad;
+}
+
+.todo-app input:focus {
+    border-color: #7452da;
+    box-shadow: 0 0 0 4px rgba(116, 82, 218, 0.14);
+}
+
+.todo-app button {
+    height: 54px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 14px;
+    background: #7452da;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(116, 82, 218, 0.28);
+    transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.todo-app > button {
+    grid-area: add;
+}
+
+.todo-app button:hover {
+    background: #6342c6;
+    box-shadow: 0 10px 22px rgba(116, 82, 218, 0.34);
+    transform: translateY(-1px);
+}
+
+.todo-app button:active {
+    transform: translateY(0);
+}
+
+.status {
+    grid-area: status;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    height: min-content;
+}
+
+.todo__lists {
+    grid-area: lists;
+    min-height: 0;
+    height: 100%;
+    padding: 12px;
+    border: 1px solid #eeeafd;
+    border-radius: 18px;
+    background: #faf9ff;
+    list-style: none;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-content: flex-start;
+    gap: 10px;
+}
+
+.todo__list {
+    min-height: 52px;
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #30284a;
+    line-height: 24px;
+    overflow-wrap: anywhere;
+    box-shadow: 0 4px 14px rgba(57, 43, 99, 0.08);
+}
+
+
+.todo__item{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.todo__item input:checked + .todo__item__text{
+    text-decoration: line-through;
+}
+
+
+@media (max-width: 520px) {
+    .todo-app {
+        width: calc(100% - 24px);
+        min-height: 460px;
+        margin: 24px auto;
+        padding: 18px;
+        border-radius: 18px;
+        grid-template-columns: 1fr;
+        /* grid-template-rows: auto auto auto minmax(0, 1fr); */
+        grid-template-areas:
+            "input"
+            "add"
+            "status"
+            "lists";
+    }
+
+    .todo-app button,
+    .todo__lists {
+        grid-column: 1;
+    }
+
+    .todo-app button {
+        width: 100%;
+    }
+}
